@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVASCRIPT BASICS</title>
+</head>
+<body>
+    <script>
+
+        document.writeln("Variable ,Hositing,scope and primitive data types &  operators");
+
+        //  ---------------------VAR ---------------------
+
+        console.log(`Name : ${userName}`); // hoisting --> undefined
+        var userName = "MK";
+        var userName = "Manikumar";
+        console.log(`Name : ${userName}`);
+
+        validate(); // Function call --> function hoisting
+
+        function validate(){
+
+            if(userName === "Manikumar"){
+                console.log( `Welcome , ${userName}`);
+                var age = 23;
+            }
+            else{
+                console.log("Invalid");
+            }
+            console.log(age); // Functional Scope -> accessible inside function
+        }
+        // console.log(age); // Can't access --> ReferenceError: age is not defined
+
+        //  ---------------------Let ---------------------
+
+        // console.log(`Total items in cart: ${Total_Items}`) // Hoisting --> Reference Error
+        let Total_Items = 10;
+        console.log(`Total items in cart: ${Total_Items}`)
+
+        Total_Items = 15 ; // Re-Assign
+        console.log(`After adding items: ${Total_Items}`)
+
+        let pricePerItem = 100;
+        let totalAmount = Total_Items * pricePerItem;
+
+        if(Total_Items > 10){
+            let coupon = 299; // Block-scoped
+            console.log(`Total amount after coupon : ${totalAmount - coupon}`);
+        }
+
+        // console.log(coupon); // coupon cannot be accessed outside the block -> ReferenceError
+
+
+        //  ---------------------const ---------------------
+        
+        // console.log(Max_Login_Attempts); // Hoisting --> Reference Error
+        const Max_Login_Attempts = 3; 
+        console.log(`Maximum login attempts allowed: ${Max_Login_Attempts}`);
+
+        // const Max_Login_Attempts = 5; Can't be Reclare and re-assign
+    
+        if(true){
+            const message = "You have 3 attempts remaining"; // Block-scoped
+            console.log(message);
+        }
+        // console.log(message); // message cannot be accessed outside the block -> ReferenceError
+
+
+        // -------------------------------------------------------------
+
+        let num = 10;        
+        let str = "10";        
+        let bool = true;        
+        let nul = null;       
+        let undef;
+        let bigNumber = 12345678901234567890;
+
+        console.log("--- Assignment Operators ---");
+        let a = 10;
+        console.log("Initial a =", a);
+        console.log("a += 5 ->", a += 5);
+        console.log("a -= 3 ->", a -= 3);
+        console.log("a *= 2 ->", a *= 2);
+        console.log("a /= 4 ->", a /= 4);
+        console.log("a %= 3 ->", a %= 3);
+        console.log("a **= 2 ->", a **= 2);
+
+        console.log("--- Arithmetic Operators ---");
+        console.log(num + 5);
+        console.log(num - 3);
+        console.log(num * 2);
+        console.log(num / 2);
+        console.log(num % 3);
+        console.log(num ** 2);
+
+
+        console.log("--- Comparison Operators ---");
+        console.log("num == str ->", num == str);
+        console.log("num === str ->", num === str);
+        console.log("num != 5 ->", num != 5);
+        console.log("num !== 10 ->", num !== 10);
+        console.log("num > 5 ->", num > 5);
+        console.log("num < 5 ->", num < 5);
+        console.log("num >= 10 ->", num >= 10);
+        console.log("num <= 10 ->", num <= 10);
+      
+        console.log("\n--- Logical Operators ---");
+        console.log("num > 5 && bool ->", num > 5 && bool);
+        console.log("num < 5 || bool ->", num < 5 || bool);
+        console.log("!(num === 10) ->", !(num === 10));
+        
+        // Ternary Operator
+
+        let discount = (num >= 10) ? 50 : 30;
+        console.log(`Discount: ${discount}`);
+
+        // -----------------------------------------------------
+
+        for(let i = 1; i <= 5;i++){
+            console.log(i);
+        }
+
+        let j = 1;
+        while(j<=5){
+            console.log(j);
+            j++;
+        }
+
+        let z = 1;
+        do{
+            console.log(z);
+            z++;
+        }while(z <= 5);
+
+    </script>
+</body>
+</html>
